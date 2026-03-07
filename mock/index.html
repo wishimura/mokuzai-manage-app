@@ -227,6 +227,10 @@
                     <td><a>#C-2024-006</a></td><td>ウォールナット板 40枚</td><td>伊藤インテリア</td><td>大連木材工場</td>
                     <td><span class="badge badge-danger">差し戻し</span></td><td>-</td><td>2024/01/14</td>
                   </tr>
+                  <tr style="cursor:pointer" onclick="showPage('case-C009')">
+                    <td><a>#C-2024-009</a></td><td>オーク無垢材 60枚</td><td>松本家具工房</td><td>大連木材工場</td>
+                    <td><span class="badge" style="background:#ede9fe;color:#6d28d9">顧客見積もり提出済み</span></td><td>¥4,200,000</td><td>2024/01/16</td>
+                  </tr>
                   <tr style="cursor:pointer" onclick="showPage('case-C004')">
                     <td><a>#C-2024-004</a></td><td>ケヤキ丸太 30本</td><td>高橋木材店</td><td>大連木材工場</td>
                     <td><span class="badge badge-primary">受注確定</span></td><td>¥5,600,000</td><td>2024/01/12</td>
@@ -246,6 +250,10 @@
                   <tr style="cursor:pointer" onclick="showPage('case-C008')">
                     <td><a>#C-2024-008</a></td><td>杉板 120枚</td><td>中村建設</td><td>青島林業</td>
                     <td><span class="badge badge-gray" style="background:#e8e8e8;color:#444">引渡済み</span></td><td>¥1,200,000</td><td>2024/01/20</td>
+                  </tr>
+                  <tr style="cursor:pointer" onclick="showPage('case-C010')">
+                    <td><a>#C-2024-010</a></td><td>チーク材 20枚</td><td>小林デザイン</td><td>ハノイ木材</td>
+                    <td><span class="badge" style="background:#fecaca;color:#991b1b">失注</span></td><td>-</td><td>2024/01/09</td>
                   </tr>
                 </tbody>
               </table>
@@ -847,6 +855,166 @@
         </div>
       </div>
 
+      <!-- ========== #C-2024-009: 顧客見積もり提出済み ========== -->
+      <div class="page" id="page-case-C009">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-009 オーク無垢材 60枚</h3>
+          <span class="badge" style="background:#ede9fe;color:#6d28d9">顧客見積もり提出済み</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step active"><div class="workflow-dot" style="background:#6d28d9;box-shadow:0 0 0 4px rgba(109,40,217,0.2)">4</div><div class="workflow-label" style="color:#6d28d9">顧客へ見積もり提出</div></div>
+              <div class="workflow-step"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>お客さんへの見積もり提出内容</h3><span class="badge" style="background:#ede9fe;color:#6d28d9">回答待ち</span></div>
+              <div class="card-body">
+                <div style="background:#faf5ff;border:1px solid #c4b5fd;border-radius:8px;padding:20px;margin-bottom:20px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+                    <div>
+                      <h4 style="font-size:15px">松本家具工房 宛て</h4>
+                      <p style="font-size:12px;color:var(--text-secondary)">2024/01/16 に提出済み</p>
+                    </div>
+                    <div style="text-align:right">
+                      <div style="font-size:28px;font-weight:700;color:#6d28d9">¥4,200,000</div>
+                      <div style="font-size:12px;color:var(--text-secondary)">税抜（手入力で設定）</div>
+                    </div>
+                  </div>
+                  <div class="detail-row"><div class="detail-label">商品</div><div class="detail-value">オーク無垢材 60枚</div></div>
+                  <div class="detail-row"><div class="detail-label">仕様</div><div class="detail-value">厚さ30mm × 幅300mm × 長さ2000mm</div></div>
+                  <div class="detail-row"><div class="detail-label">納期目安</div><div class="detail-value">約8週間</div></div>
+                  <div class="detail-row"><div class="detail-label">備考</div><div class="detail-value">含水率12%以下保証、無節材指定</div></div>
+                </div>
+                <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:16px">
+                  <h5 style="font-size:13px;margin-bottom:8px;color:var(--text-secondary)">参考：工場見積もり（合意済み）</h5>
+                  <div class="detail-row"><div class="detail-label">工場</div><div class="detail-value">大連木材工場</div></div>
+                  <div class="detail-row"><div class="detail-label">工場見積もり額</div><div class="detail-value">¥3,300,000</div></div>
+                  <div class="detail-row"><div class="detail-label">粗利</div><div class="detail-value" style="color:var(--success);font-weight:600">¥900,000（約21%）</div></div>
+                </div>
+              </div>
+            </div>
+            <div style="background:#faf5ff;border:1px solid #c4b5fd;border-radius:8px;padding:20px">
+              <p style="font-size:14px;font-weight:600;color:#6d28d9;margin-bottom:4px">⏳ お客さんの回答を待っています</p>
+              <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px">お客さんがアプリ上で「注文する」または「お断りする」ボタンを押すと、ステータスが更新されます。</p>
+              <div style="display:flex;gap:8px">
+                <div style="background:#fff;border:1px solid #86efac;border-radius:6px;padding:12px;flex:1;text-align:center">
+                  <div style="font-size:13px;font-weight:600;color:var(--success)">OKの場合</div>
+                  <div style="font-size:12px;color:var(--text-secondary)">→ 受注確定</div>
+                </div>
+                <div style="background:#fff;border:1px solid #fca5a5;border-radius:6px;padding:12px;flex:1;text-align:center">
+                  <div style="font-size:13px;font-weight:600;color:var(--danger)">NGの場合</div>
+                  <div style="font-size:12px;color:var(--text-secondary)">→ 失注</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>関係者</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>松本 健</strong></div><div class="activity-time">松本家具工房（お客さん）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Wang Wei</strong></div><div class="activity-time">大連木材工場</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:#6d28d9"></div><div class="activity-content"><div class="activity-text">顧客へ見積もりを提出（¥4,200,000）</div><div class="activity-time">2024/01/16 11:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">大連木材工場の見積もりに合意（¥3,300,000）</div><div class="activity-time">2024/01/15 16:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">大連木材工場が見積もりを提出</div><div class="activity-time">2024/01/14 10:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">見積もり依頼を送信</div><div class="activity-time">2024/01/12 09:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">案件を登録</div><div class="activity-time">2024/01/11 14:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== #C-2024-010: 失注 ========== -->
+      <div class="page" id="page-case-C010">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-010 チーク材 20枚</h3>
+          <span class="badge" style="background:#fecaca;color:#991b1b">失注</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step" style="opacity:1"><div class="workflow-dot" style="background:var(--danger);color:#fff;border-color:var(--danger-light)">✕</div><div class="workflow-label" style="color:var(--danger);font-weight:600">顧客へ見積もり提出 → 失注</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step" style="opacity:0.3"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:20px;margin-bottom:20px">
+              <p style="font-size:16px;font-weight:700;color:#991b1b;margin-bottom:4px">❌ この案件は失注しました</p>
+              <p style="font-size:13px;color:#991b1b;margin-bottom:12px">お客さんが見積もりをお断りしたため、この案件は終了しています。</p>
+              <div style="background:#fff;border-radius:6px;padding:12px">
+                <div class="detail-row"><div class="detail-label">失注日</div><div class="detail-value">2024年1月9日</div></div>
+                <div class="detail-row"><div class="detail-label">理由</div><div class="detail-value">予算超過（お客さんの予算上限: ¥1,500,000）</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>提出した見積もり内容</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">小林デザイン</div></div>
+                <div class="detail-row"><div class="detail-label">商品</div><div class="detail-value">チーク材 20枚</div></div>
+                <div class="detail-row"><div class="detail-label">提出金額</div><div class="detail-value" style="text-decoration:line-through;color:var(--text-light)">¥2,100,000</div></div>
+                <div class="detail-row"><div class="detail-label">工場</div><div class="detail-value">ハノイ木材</div></div>
+                <div class="detail-row"><div class="detail-label">工場見積もり額</div><div class="detail-value">¥1,650,000</div></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--danger)"></div><div class="activity-content"><div class="activity-text">小林デザインがお断り（予算超過）</div><div class="activity-time">2024/01/09 15:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:#6d28d9"></div><div class="activity-content"><div class="activity-text">顧客へ見積もりを提出（¥2,100,000）</div><div class="activity-time">2024/01/07 11:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">ハノイ木材の見積もりに合意</div><div class="activity-time">2024/01/06 16:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">ハノイ木材が見積もりを提出</div><div class="activity-time">2024/01/05 10:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">見積もり依頼を送信</div><div class="activity-time">2024/01/03 09:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">案件を登録</div><div class="activity-time">2024/01/02 14:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ========== New Case (same as before) ========== -->
       <div class="page" id="page-case-new">
         <div class="card" style="max-width:800px">
@@ -905,7 +1073,7 @@
 
       <!-- ========== Order Management (same) ========== -->
       <div class="page" id="page-order-manage">
-        <div class="tabs"><button class="tab-btn active">受注一覧</button><button class="tab-btn">発注管理</button></div>
+        <div class="tabs"><button class="tab-btn active">受注一覧</button></div>
         <div class="card"><div class="card-header"><h3>受注確定済み案件</h3></div><div class="card-body" style="padding:0"><div class="table-wrap"><table>
           <thead><tr><th>案件ID</th><th>案件名</th><th>お客さん</th><th>受注金額</th><th>工場</th><th>発注状況</th><th>契約状況</th><th>アクション</th></tr></thead>
           <tbody>
@@ -982,7 +1150,8 @@ function showPage(pageId) {
     'shipping': '出荷・物流', 'master': 'マスタ管理',
     'case-C005': '案件詳細', 'case-C001': '案件詳細', 'case-C006': '案件詳細',
     'case-C004': '案件詳細', 'case-C002': '案件詳細', 'case-C003': '案件詳細',
-    'case-C007': '案件詳細', 'case-C008': '案件詳細'
+    'case-C007': '案件詳細', 'case-C008': '案件詳細',
+    'case-C009': '案件詳細', 'case-C010': '案件詳細'
   };
   document.getElementById('page-title').textContent = titles[pageId] || pageId;
 }
