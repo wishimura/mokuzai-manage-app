@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>木材取引管理システム - 工場画面</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">木</div>
+      <h1>木材取引管理</h1>
+    </div>
+    <div class="sidebar-role">
+      <strong>Wang Wei</strong>
+      大連木材工場
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">メイン</div>
+      <a class="active" onclick="showPage('dashboard')">
+        <span class="icon">📊</span><span>ダッシュボード</span>
+      </a>
+      <a onclick="showPage('quotes')">
+        <span class="icon">💰</span><span>見積もり依頼</span>
+        <span class="badge">2</span>
+      </a>
+      <a onclick="showPage('orders')">
+        <span class="icon">📦</span><span>受注・発注</span>
+      </a>
+      <a onclick="showPage('production')">
+        <span class="icon">🏭</span><span>生産管理</span>
+      </a>
+
+      <div class="nav-section">リンク</div>
+      <a href="index.html">
+        <span class="icon">🏢</span><span>自社画面へ →</span>
+      </a>
+      <a href="customer.html">
+        <span class="icon">👤</span><span>顧客画面へ →</span>
+      </a>
+      <a href="port.html">
+        <span class="icon">⚓</span><span>港画面へ →</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="header-left">
+        <h2 id="page-title">ダッシュボード</h2>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher">
+          <button>JP</button>
+          <button>EN</button>
+          <button class="active">CN</button>
+        </div>
+        <button class="notification-btn">🔔<span class="dot"></span></button>
+        <div class="user-avatar">W</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Dashboard -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">未回答の見積もり依頼</div>
+            <div class="stat-value">2</div>
+            <div class="stat-change" style="color:var(--warning)">要対応</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">受注済み</div>
+            <div class="stat-value">5</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">生産中</div>
+            <div class="stat-value">3</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">出荷準備中</div>
+            <div class="stat-value">1</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3>対応が必要な項目</h3></div>
+          <div class="card-body">
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--warning)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>#C-2024-001</strong> ヒノキ角材 100本 - 見積もり依頼が届いています</div>
+                  <div class="activity-time">2024/01/12 受信</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--warning)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>#C-2024-006</strong> ウォールナット板 40枚 - 見積もり依頼が届いています</div>
+                  <div class="activity-time">2024/01/13 受信</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot" style="background:var(--primary)"></div>
+                <div class="activity-content">
+                  <div class="activity-text"><strong>#C-2024-004</strong> ケヤキ丸太 30本 - 発注確認待ち</div>
+                  <div class="activity-time">2024/01/15 受信</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote Requests -->
+      <div class="page" id="page-quotes">
+        <div class="tabs">
+          <button class="tab-btn active">未回答 (2)</button>
+          <button class="tab-btn">回答済み (8)</button>
+          <button class="tab-btn">差し戻し (1)</button>
+        </div>
+
+        <!-- Quote List -->
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>希望納期</th>
+                    <th>依頼元</th>
+                    <th>受信日</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2024-001</td>
+                    <td>ヒノキ角材</td>
+                    <td>100本</td>
+                    <td>2024/03/31</td>
+                    <td>木材商事（田中）</td>
+                    <td>2024/01/12</td>
+                    <td><button class="btn btn-sm btn-primary" onclick="showPage('quote-input')">見積もりを入力</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-006</td>
+                    <td>ウォールナット板</td>
+                    <td>40枚</td>
+                    <td>2024/04/30</td>
+                    <td>木材商事（田中）</td>
+                    <td>2024/01/13</td>
+                    <td><button class="btn btn-sm btn-primary" onclick="showPage('quote-input')">見積もりを入力</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote Input Form -->
+        <div class="card" style="max-width:700px;margin-top:24px" id="quote-input-section">
+          <div class="card-header">
+            <h3>見積もり入力</h3>
+            <span class="badge badge-primary">#C-2024-001</span>
+          </div>
+          <div class="card-body">
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:16px;margin-bottom:20px">
+              <h4 style="font-size:13px;margin-bottom:8px">依頼内容</h4>
+              <div class="detail-row">
+                <div class="detail-label">商品</div>
+                <div class="detail-value">ヒノキ角材</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">数量</div>
+                <div class="detail-value">100本</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">仕様</div>
+                <div class="detail-value">105mm × 105mm × 3000mm、一等材</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">希望納期</div>
+                <div class="detail-value">2024年3月31日</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>合計金額（税抜）<span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="例: 2,800,000">
+              </div>
+              <div class="form-group">
+                <label>通貨</label>
+                <select class="form-control">
+                  <option>JPY (日本円)</option>
+                  <option>USD (米ドル)</option>
+                  <option>CNY (人民元)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>単価</label>
+                <input type="text" class="form-control" placeholder="例: 28,000/本">
+              </div>
+              <div class="form-group">
+                <label>納期（見込み）<span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="例: 6週間">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>備考</label>
+              <textarea class="form-control" placeholder="品質保証、送料条件、特記事項など"></textarea>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary">見積もりを提出する</button>
+              <button class="btn btn-secondary">下書き保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote Input (dedicated page) -->
+      <div class="page" id="page-quote-input">
+        <button class="btn btn-secondary btn-sm" onclick="showPage('quotes')" style="margin-bottom:16px">← 見積もり依頼一覧に戻る</button>
+        <div class="card" style="max-width:700px">
+          <div class="card-header">
+            <h3>見積もり入力</h3>
+            <span class="badge badge-primary">#C-2024-001</span>
+          </div>
+          <div class="card-body">
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:16px;margin-bottom:20px">
+              <h4 style="font-size:13px;margin-bottom:8px">依頼内容</h4>
+              <div class="detail-row">
+                <div class="detail-label">商品</div>
+                <div class="detail-value">ヒノキ角材</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">数量</div>
+                <div class="detail-value">100本</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">仕様</div>
+                <div class="detail-value">105mm × 105mm × 3000mm、一等材</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">希望納期</div>
+                <div class="detail-value">2024年3月31日</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>合計金額（税抜）<span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="例: 2,800,000">
+              </div>
+              <div class="form-group">
+                <label>通貨</label>
+                <select class="form-control">
+                  <option>JPY (日本円)</option>
+                  <option>USD (米ドル)</option>
+                  <option>CNY (人民元)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>単価</label>
+                <input type="text" class="form-control" placeholder="例: 28,000/本">
+              </div>
+              <div class="form-group">
+                <label>納期（見込み）<span class="required">*</span></label>
+                <input type="text" class="form-control" placeholder="例: 6週間">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>備考</label>
+              <textarea class="form-control" placeholder="品質保証、送料条件、特記事項など"></textarea>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-lg">見積もりを提出する</button>
+              <button class="btn btn-secondary btn-lg">下書き保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <div class="page" id="page-orders">
+        <div class="card">
+          <div class="card-header">
+            <h3>発注一覧</h3>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>発注金額</th>
+                    <th>発注日</th>
+                    <th>契約状況</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2024-004</td>
+                    <td>ケヤキ丸太</td>
+                    <td>30本</td>
+                    <td>¥4,500,000</td>
+                    <td>2024/01/15</td>
+                    <td><span class="badge badge-warning">確認待ち</span></td>
+                    <td><button class="btn btn-sm btn-success">契約確認</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-002</td>
+                    <td>スギ板材</td>
+                    <td>50m³</td>
+                    <td>¥2,400,000</td>
+                    <td>2024/01/08</td>
+                    <td><span class="badge badge-success">契約確認済み</span></td>
+                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-003</td>
+                    <td>合板</td>
+                    <td>200枚</td>
+                    <td>¥1,200,000</td>
+                    <td>2024/01/02</td>
+                    <td><span class="badge badge-success">契約確認済み</span></td>
+                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contract Confirmation -->
+        <div class="card" style="max-width:700px;margin-top:24px">
+          <div class="card-header">
+            <h3>契約確認</h3>
+            <span class="badge badge-warning">#C-2024-004</span>
+          </div>
+          <div class="card-body">
+            <div style="background:#fafafa;border:1px dashed var(--border);border-radius:6px;padding:24px;margin-bottom:16px">
+              <div style="text-align:center;margin-bottom:20px">
+                <h3 style="font-size:16px">契約確認書</h3>
+                <p style="font-size:11px;color:var(--text-secondary)">Contract Confirmation</p>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">案件番号</div>
+                <div class="detail-value">#C-2024-004</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">商品</div>
+                <div class="detail-value">ケヤキ丸太 30本</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">発注金額</div>
+                <div class="detail-value">¥4,500,000</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">納期</div>
+                <div class="detail-value">2024年3月15日</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">決済条件</div>
+                <div class="detail-value">T/T（電信送金）</div>
+              </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+              上記内容で発注を受け付けました。契約確認ボタンを押すと、契約書が自社と工場の双方にWeb上で送付されます。
+            </p>
+            <button class="btn btn-success btn-lg">契約を確認する</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Production -->
+      <div class="page" id="page-production">
+        <div class="card">
+          <div class="card-header">
+            <h3>生産管理</h3>
+          </div>
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>ステータス</th>
+                    <th>生産開始日</th>
+                    <th>出荷予定日</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2024-002</td>
+                    <td>スギ板材</td>
+                    <td>50m³</td>
+                    <td><span class="badge badge-success">生産中</span></td>
+                    <td>2024/01/12</td>
+                    <td>2024/02/10</td>
+                    <td><button class="btn btn-sm btn-info" style="background:var(--info);color:#fff">出荷する</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-003</td>
+                    <td>合板</td>
+                    <td>200枚</td>
+                    <td><span class="badge badge-info">出荷済み</span></td>
+                    <td>2024/01/05</td>
+                    <td>2024/01/10</td>
+                    <td><span style="font-size:12px;color:var(--text-light)">完了</span></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-004</td>
+                    <td>ケヤキ丸太</td>
+                    <td>30本</td>
+                    <td><span class="badge badge-gray">発注済み</span></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><button class="btn btn-sm btn-success">生産開始</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Production Status Detail -->
+        <div class="card" style="max-width:800px;margin-top:24px">
+          <div class="card-header">
+            <h3>#C-2024-002 スギ板材 - 生産状況</h3>
+          </div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed">
+                <div class="workflow-dot">✓</div>
+                <div class="workflow-label">発注済み</div>
+              </div>
+              <div class="workflow-step active">
+                <div class="workflow-dot">2</div>
+                <div class="workflow-label">生産中</div>
+              </div>
+              <div class="workflow-step">
+                <div class="workflow-dot">3</div>
+                <div class="workflow-label">出荷</div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px">
+              <p style="font-size:13px;margin-bottom:16px">ステータスを変更するには、対応するボタンを押してください。</p>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-success" disabled style="opacity:0.5">生産開始</button>
+                <button class="btn btn-sm btn-primary" style="background:var(--info)">出荷する</button>
+              </div>
+              <p style="font-size:11px;color:var(--text-light);margin-top:8px">※「出荷する」を押すと、ステータスが「出荷済み」に変更されます</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (event && event.target) event.target.closest('a')?.classList.add('active');
+  const titles = {
+    'dashboard': 'ダッシュボード',
+    'quotes': '見積もり依頼',
+    'quote-input': '見積もり入力',
+    'orders': '受注・発注',
+    'production': '生産管理'
+  };
+  document.getElementById('page-title').textContent = titles[pageId] || pageId;
+}
+document.querySelectorAll('.lang-switcher button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-switcher button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
