@@ -6,7 +6,7 @@
   <title>木材取引管理システム - 自社管理画面</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="role-company">
 <div class="app">
 
   <!-- ===== Sidebar ===== -->
@@ -33,9 +33,6 @@
       </a>
 
       <div class="nav-section">取引管理</div>
-      <a onclick="showPage('case-detail')">
-        <span class="icon">📋</span><span>案件詳細（例）</span>
-      </a>
       <a onclick="showPage('quote-review')">
         <span class="icon">💰</span><span>見積もり管理</span>
         <span class="badge">3</span>
@@ -51,6 +48,8 @@
       <a onclick="showPage('master')">
         <span class="icon">⚙️</span><span>マスタ管理</span>
       </a>
+
+      <div class="nav-section">他の画面</div>
       <a href="factory.html">
         <span class="icon">🏭</span><span>工場画面へ →</span>
       </a>
@@ -65,9 +64,9 @@
 
   <!-- ===== Main ===== -->
   <div class="main">
-    <!-- Header -->
     <header class="header">
       <div class="header-left">
+        <div class="role-indicator">🏢 自社</div>
         <h2 id="page-title">ダッシュボード</h2>
       </div>
       <div class="header-right">
@@ -123,61 +122,37 @@
               <div class="table-wrap">
                 <table>
                   <thead>
-                    <tr>
-                      <th>案件ID</th>
-                      <th>案件名</th>
-                      <th>お客さん</th>
-                      <th>ステータス</th>
-                      <th>更新日</th>
-                    </tr>
+                    <tr><th>案件ID</th><th>案件名</th><th>お客さん</th><th>ステータス</th><th>更新日</th></tr>
                   </thead>
                   <tbody>
-                    <tr style="cursor:pointer" onclick="showPage('case-detail')">
-                      <td><a>#C-2024-001</a></td>
-                      <td>ヒノキ角材 100本</td>
-                      <td>山田建設株式会社</td>
-                      <td><span class="badge badge-warning">見積もり待ち</span></td>
-                      <td>2024/01/15</td>
+                    <tr style="cursor:pointer" onclick="showPage('case-C005')">
+                      <td><a>#C-2024-005</a></td><td>パイン集成材 80枚</td><td>渡辺リフォーム</td>
+                      <td><span class="badge badge-gray">案件登録済み</span></td><td>2024/01/11</td>
                     </tr>
-                    <tr>
-                      <td><a>#C-2024-002</a></td>
-                      <td>スギ板材 50m³</td>
-                      <td>佐藤工務店</td>
-                      <td><span class="badge badge-success">生産中</span></td>
-                      <td>2024/01/14</td>
+                    <tr style="cursor:pointer" onclick="showPage('case-C001')">
+                      <td><a>#C-2024-001</a></td><td>ヒノキ角材 100本</td><td>山田建設株式会社</td>
+                      <td><span class="badge badge-warning">見積もり待ち</span></td><td>2024/01/15</td>
                     </tr>
-                    <tr>
-                      <td><a>#C-2024-003</a></td>
-                      <td>合板 200枚</td>
-                      <td>鈴木ハウス</td>
-                      <td><span class="badge badge-info">出荷済み</span></td>
-                      <td>2024/01/13</td>
+                    <tr style="cursor:pointer" onclick="showPage('case-C004')">
+                      <td><a>#C-2024-004</a></td><td>ケヤキ丸太 30本</td><td>高橋木材店</td>
+                      <td><span class="badge badge-primary">受注確定</span></td><td>2024/01/12</td>
                     </tr>
-                    <tr>
-                      <td><a>#C-2024-004</a></td>
-                      <td>ケヤキ丸太 30本</td>
-                      <td>高橋木材店</td>
-                      <td><span class="badge badge-primary">受注確定</span></td>
-                      <td>2024/01/12</td>
+                    <tr style="cursor:pointer" onclick="showPage('case-C002')">
+                      <td><a>#C-2024-002</a></td><td>スギ板材 50m³</td><td>佐藤工務店</td>
+                      <td><span class="badge badge-success">生産中</span></td><td>2024/01/14</td>
                     </tr>
-                    <tr>
-                      <td><a>#C-2024-005</a></td>
-                      <td>パイン集成材 80枚</td>
-                      <td>渡辺リフォーム</td>
-                      <td><span class="badge badge-gray">案件登録済み</span></td>
-                      <td>2024/01/11</td>
+                    <tr style="cursor:pointer" onclick="showPage('case-C003')">
+                      <td><a>#C-2024-003</a></td><td>合板 200枚</td><td>鈴木ハウス</td>
+                      <td><span class="badge badge-info">出荷済み</span></td><td>2024/01/13</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-
           <div>
             <div class="card">
-              <div class="card-header">
-                <h3>通知</h3>
-              </div>
+              <div class="card-header"><h3>通知</h3></div>
               <div class="card-body">
                 <div class="activity-list">
                   <div class="activity-item">
@@ -221,110 +196,56 @@
           <input type="text" class="search-input" placeholder="案件名、顧客名で検索...">
           <select class="filter-select">
             <option>すべてのステータス</option>
-            <option>案件登録済み</option>
-            <option>見積もり依頼中</option>
-            <option>見積もり回答済み</option>
-            <option>見積もり提出済み</option>
-            <option>受注確定</option>
-            <option>発注済み</option>
-            <option>生産中</option>
-            <option>出荷済み</option>
-            <option>入荷済み</option>
-            <option>引渡済み</option>
-            <option>失注</option>
+            <option>案件登録済み</option><option>見積もり依頼中</option><option>見積もり回答済み</option>
+            <option>見積もり提出済み</option><option>受注確定</option><option>発注済み</option>
+            <option>生産中</option><option>出荷済み</option><option>入荷済み</option><option>引渡済み</option><option>失注</option>
           </select>
           <select class="filter-select">
-            <option>すべての顧客</option>
-            <option>山田建設株式会社</option>
-            <option>佐藤工務店</option>
-            <option>鈴木ハウス</option>
+            <option>すべての顧客</option><option>山田建設株式会社</option><option>佐藤工務店</option><option>鈴木ハウス</option>
           </select>
           <button class="btn btn-primary" onclick="showPage('case-new')">＋ 新規案件登録</button>
         </div>
 
         <div class="card">
           <div class="card-body" style="padding:0">
+            <p style="padding:12px 16px 0;font-size:12px;color:var(--text-light)">※ 各行をクリックすると、そのステータスの詳細画面を確認できます</p>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th>案件ID</th>
-                    <th>案件名</th>
-                    <th>お客さん</th>
-                    <th>工場</th>
-                    <th>ステータス</th>
-                    <th>金額</th>
-                    <th>登録日</th>
-                    <th>更新日</th>
-                    <th></th>
-                  </tr>
+                  <tr><th>案件ID</th><th>案件名</th><th>お客さん</th><th>工場</th><th>ステータス</th><th>金額</th><th>更新日</th></tr>
                 </thead>
                 <tbody>
-                  <tr style="cursor:pointer" onclick="showPage('case-detail')">
-                    <td><a>#C-2024-001</a></td>
-                    <td>ヒノキ角材 100本</td>
-                    <td>山田建設株式会社</td>
-                    <td>大連木材工場</td>
-                    <td><span class="badge badge-warning">見積もり待ち</span></td>
-                    <td>-</td>
-                    <td>2024/01/10</td>
-                    <td>2024/01/15</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C005')">
+                    <td><a>#C-2024-005</a></td><td>パイン集成材 80枚</td><td>渡辺リフォーム</td><td>-</td>
+                    <td><span class="badge badge-gray">案件登録済み</span></td><td>-</td><td>2024/01/11</td>
                   </tr>
-                  <tr>
-                    <td><a>#C-2024-002</a></td>
-                    <td>スギ板材 50m³</td>
-                    <td>佐藤工務店</td>
-                    <td>青島林業</td>
-                    <td><span class="badge badge-success">生産中</span></td>
-                    <td>¥3,200,000</td>
-                    <td>2024/01/05</td>
-                    <td>2024/01/14</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C001')">
+                    <td><a>#C-2024-001</a></td><td>ヒノキ角材 100本</td><td>山田建設株式会社</td><td>大連木材工場 他</td>
+                    <td><span class="badge badge-warning">見積もり待ち</span></td><td>-</td><td>2024/01/15</td>
                   </tr>
-                  <tr>
-                    <td><a>#C-2024-003</a></td>
-                    <td>合板 200枚</td>
-                    <td>鈴木ハウス</td>
-                    <td>上海合板工場</td>
-                    <td><span class="badge badge-info">出荷済み</span></td>
-                    <td>¥1,800,000</td>
-                    <td>2024/01/01</td>
-                    <td>2024/01/13</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C006')">
+                    <td><a>#C-2024-006</a></td><td>ウォールナット板 40枚</td><td>伊藤インテリア</td><td>大連木材工場</td>
+                    <td><span class="badge badge-danger">差し戻し</span></td><td>-</td><td>2024/01/14</td>
                   </tr>
-                  <tr>
-                    <td><a>#C-2024-004</a></td>
-                    <td>ケヤキ丸太 30本</td>
-                    <td>高橋木材店</td>
-                    <td>-</td>
-                    <td><span class="badge badge-primary">受注確定</span></td>
-                    <td>¥5,600,000</td>
-                    <td>2023/12/28</td>
-                    <td>2024/01/12</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C004')">
+                    <td><a>#C-2024-004</a></td><td>ケヤキ丸太 30本</td><td>高橋木材店</td><td>大連木材工場</td>
+                    <td><span class="badge badge-primary">受注確定</span></td><td>¥5,600,000</td><td>2024/01/12</td>
                   </tr>
-                  <tr>
-                    <td><a>#C-2024-005</a></td>
-                    <td>パイン集成材 80枚</td>
-                    <td>渡辺リフォーム</td>
-                    <td>-</td>
-                    <td><span class="badge badge-gray">案件登録済み</span></td>
-                    <td>-</td>
-                    <td>2024/01/11</td>
-                    <td>2024/01/11</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C002')">
+                    <td><a>#C-2024-002</a></td><td>スギ板材 50m³</td><td>佐藤工務店</td><td>青島林業</td>
+                    <td><span class="badge badge-success">生産中</span></td><td>¥3,200,000</td><td>2024/01/14</td>
                   </tr>
-                  <tr>
-                    <td><a>#C-2024-006</a></td>
-                    <td>ウォールナット板 40枚</td>
-                    <td>伊藤インテリア</td>
-                    <td>大連木材工場</td>
-                    <td><span class="badge badge-danger">差し戻し</span></td>
-                    <td>-</td>
-                    <td>2024/01/08</td>
-                    <td>2024/01/14</td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
+                  <tr style="cursor:pointer" onclick="showPage('case-C003')">
+                    <td><a>#C-2024-003</a></td><td>合板 200枚</td><td>鈴木ハウス</td><td>上海合板工場</td>
+                    <td><span class="badge badge-info">出荷済み</span></td><td>¥1,800,000</td><td>2024/01/13</td>
+                  </tr>
+                  <tr style="cursor:pointer" onclick="showPage('case-C007')">
+                    <td><a>#C-2024-007</a></td><td>ラワン合板 100枚</td><td>田村住宅</td><td>上海合板工場</td>
+                    <td><span class="badge badge-info" style="background:#e0e7ff;color:#4338ca">入荷済み</span></td><td>¥980,000</td><td>2024/01/18</td>
+                  </tr>
+                  <tr style="cursor:pointer" onclick="showPage('case-C008')">
+                    <td><a>#C-2024-008</a></td><td>杉板 120枚</td><td>中村建設</td><td>青島林業</td>
+                    <td><span class="badge badge-gray" style="background:#e8e8e8;color:#444">引渡済み</span></td><td>¥1,200,000</td><td>2024/01/20</td>
                   </tr>
                 </tbody>
               </table>
@@ -333,207 +254,127 @@
         </div>
       </div>
 
-      <!-- ========== New Case ========== -->
-      <div class="page" id="page-case-new">
-        <div class="card" style="max-width:800px">
-          <div class="card-header">
-            <h3>新規案件登録</h3>
-          </div>
+      <!-- ========== #C-2024-005: 案件登録済み ========== -->
+      <div class="page" id="page-case-C005">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-005 パイン集成材 80枚</h3>
+          <span class="badge badge-gray">案件登録済み</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
           <div class="card-body">
-            <div class="form-group">
-              <label>案件名 <span class="required">*</span></label>
-              <input type="text" class="form-control" placeholder="例：ヒノキ角材 100本">
+            <div class="workflow">
+              <div class="workflow-step active"><div class="workflow-dot">1</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step"><div class="workflow-dot">2</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step"><div class="workflow-dot">3</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step"><div class="workflow-dot">4</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>商品カテゴリ <span class="required">*</span></label>
-                <select class="form-control">
-                  <option value="">選択してください</option>
-                  <option>角材</option>
-                  <option>板材</option>
-                  <option>合板</option>
-                  <option>丸太</option>
-                  <option>集成材</option>
-                  <option>その他</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>樹種</label>
-                <input type="text" class="form-control" placeholder="例：ヒノキ">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>数量 <span class="required">*</span></label>
-                <input type="text" class="form-control" placeholder="例：100本 / 50m³">
-              </div>
-              <div class="form-group">
-                <label>希望納期</label>
-                <input type="date" class="form-control">
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>案件情報</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">案件名</div><div class="detail-value">パイン集成材 80枚</div></div>
+                <div class="detail-row"><div class="detail-label">商品カテゴリ</div><div class="detail-value">集成材</div></div>
+                <div class="detail-row"><div class="detail-label">樹種</div><div class="detail-value">パイン</div></div>
+                <div class="detail-row"><div class="detail-label">数量</div><div class="detail-value">80枚</div></div>
+                <div class="detail-row"><div class="detail-label">希望納期</div><div class="detail-value">2024年4月30日</div></div>
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">渡辺リフォーム</div></div>
               </div>
             </div>
-            <div class="form-group">
-              <label>仕様・備考</label>
-              <textarea class="form-control" placeholder="サイズ、等級、加工方法などの詳細"></textarea>
-            </div>
-
-            <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
-            <h4 style="font-size:14px;margin-bottom:16px">関係者の登録</h4>
-
-            <div class="form-group">
-              <label>お客さん（クライアント）<span class="required">*</span></label>
-              <select class="form-control">
-                <option value="">選択してください</option>
-                <option>山田建設株式会社</option>
-                <option>佐藤工務店</option>
-                <option>鈴木ハウス</option>
-                <option>高橋木材店</option>
-                <option>渡辺リフォーム</option>
-                <option>伊藤インテリア</option>
-              </select>
-              <div class="form-hint">※ 事前にアプリに登録済みのお客さんから選択</div>
-            </div>
-
-            <div class="form-group">
-              <label>見積もり依頼先の工場（複数選択可）</label>
-              <div class="checkbox-group">
-                <label><input type="checkbox"> 大連木材工場（中国・大連）</label>
-                <label><input type="checkbox"> 青島林業（中国・青島）</label>
-                <label><input type="checkbox"> 上海合板工場（中国・上海）</label>
-                <label><input type="checkbox"> ハノイ木材（ベトナム・ハノイ）</label>
-                <label><input type="checkbox"> ジャカルタ木業（インドネシア・ジャカルタ）</label>
+            <div class="card">
+              <div class="card-header"><h3>次のアクション：見積もり依頼先の工場を選択</h3></div>
+              <div class="card-body">
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">複数の工場を選択して、相見積もりを依頼できます。</p>
+                <div class="checkbox-group">
+                  <label><input type="checkbox"> 大連木材工場（中国・大連）</label>
+                  <label><input type="checkbox"> 青島林業（中国・青島）</label>
+                  <label><input type="checkbox"> 上海合板工場（中国・上海）</label>
+                  <label><input type="checkbox"> ハノイ木材（ベトナム・ハノイ）</label>
+                </div>
+                <button class="btn btn-primary btn-lg" style="margin-top:16px">見積もりを依頼する</button>
               </div>
-              <div class="form-hint">※ 工場はこの時点で選択するか、案件登録後に選択も可能</div>
             </div>
-
-            <div class="form-group">
-              <label>自社担当者</label>
-              <select class="form-control">
-                <option>田中 太郎（自分）</option>
-                <option>山本 次郎</option>
-                <option>木村 花子</option>
-              </select>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>関係者</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>渡辺 健一</strong></div><div class="activity-time">渡辺リフォーム（お客さん）</div></div></div>
+                </div>
+              </div>
             </div>
-
-            <div style="display:flex;gap:8px;margin-top:24px">
-              <button class="btn btn-primary btn-lg">案件を登録する</button>
-              <button class="btn btn-secondary btn-lg">下書き保存</button>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">案件を登録</div><div class="activity-time">2024/01/11 10:00</div></div></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- ========== Case Detail ========== -->
-      <div class="page" id="page-case-detail">
+      <!-- ========== #C-2024-001: 見積もり待ち ========== -->
+      <div class="page" id="page-case-C001">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
-          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 戻る</button>
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
           <h3 style="font-size:18px">#C-2024-001 ヒノキ角材 100本</h3>
           <span class="badge badge-warning">見積もり待ち</span>
         </div>
-
-        <!-- Workflow -->
         <div class="card">
           <div class="card-header"><h3>ワークフロー</h3></div>
           <div class="card-body">
             <div class="workflow">
-              <div class="workflow-step completed">
-                <div class="workflow-dot">✓</div>
-                <div class="workflow-label">案件登録</div>
-              </div>
-              <div class="workflow-step completed">
-                <div class="workflow-dot">✓</div>
-                <div class="workflow-label">見積もり依頼</div>
-              </div>
-              <div class="workflow-step active">
-                <div class="workflow-dot">3</div>
-                <div class="workflow-label">見積もり回答</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">4</div>
-                <div class="workflow-label">顧客へ見積もり提出</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">5</div>
-                <div class="workflow-label">受注確定</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">6</div>
-                <div class="workflow-label">工場へ発注</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">7</div>
-                <div class="workflow-label">契約確認</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">8</div>
-                <div class="workflow-label">生産中</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">9</div>
-                <div class="workflow-label">出荷</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">10</div>
-                <div class="workflow-label">入荷済み</div>
-              </div>
-              <div class="workflow-step">
-                <div class="workflow-dot">11</div>
-                <div class="workflow-label">引渡済み</div>
-              </div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step active"><div class="workflow-dot">3</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step"><div class="workflow-dot">4</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
             </div>
           </div>
         </div>
-
         <div class="detail-grid">
           <div>
-            <!-- Case Info -->
             <div class="card">
               <div class="card-header"><h3>案件情報</h3></div>
               <div class="card-body">
-                <div class="detail-row">
-                  <div class="detail-label">案件名</div>
-                  <div class="detail-value">ヒノキ角材 100本</div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-label">商品カテゴリ</div>
-                  <div class="detail-value">角材</div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-label">樹種</div>
-                  <div class="detail-value">ヒノキ</div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-label">数量</div>
-                  <div class="detail-value">100本</div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-label">希望納期</div>
-                  <div class="detail-value">2024年3月31日</div>
-                </div>
-                <div class="detail-row">
-                  <div class="detail-label">仕様</div>
-                  <div class="detail-value">105mm × 105mm × 3000mm、一等材</div>
-                </div>
+                <div class="detail-row"><div class="detail-label">案件名</div><div class="detail-value">ヒノキ角材 100本</div></div>
+                <div class="detail-row"><div class="detail-label">商品カテゴリ</div><div class="detail-value">角材</div></div>
+                <div class="detail-row"><div class="detail-label">樹種</div><div class="detail-value">ヒノキ</div></div>
+                <div class="detail-row"><div class="detail-label">数量</div><div class="detail-value">100本</div></div>
+                <div class="detail-row"><div class="detail-label">仕様</div><div class="detail-value">105mm × 105mm × 3000mm、一等材</div></div>
+                <div class="detail-row"><div class="detail-label">希望納期</div><div class="detail-value">2024年3月31日</div></div>
               </div>
             </div>
-
-            <!-- Quotes from factories -->
             <div class="card">
-              <div class="card-header">
-                <h3>工場見積もり回答</h3>
-                <span class="badge badge-warning">2/3 回答済み</span>
-              </div>
+              <div class="card-header"><h3>工場見積もり回答</h3><span class="badge badge-warning">2/3 回答済み</span></div>
               <div class="card-body">
                 <div class="quote-grid">
                   <div class="quote-card">
                     <div class="factory-name">🏭 大連木材工場</div>
                     <div class="quote-amount">¥2,800,000</div>
-                    <div class="quote-detail">単価: ¥28,000/本</div>
-                    <div class="quote-detail">納期: 6週間</div>
-                    <div class="quote-detail">備考: 等級保証あり</div>
-                    <div style="margin-top:12px">
-                      <span class="badge badge-success">回答済み</span>
-                    </div>
+                    <div class="quote-detail">単価: ¥28,000/本</div><div class="quote-detail">納期: 6週間</div><div class="quote-detail">備考: 等級保証あり</div>
+                    <div style="margin-top:12px"><span class="badge badge-success">回答済み</span></div>
                     <div style="margin-top:12px;display:flex;gap:6px">
                       <button class="btn btn-sm btn-success">合意</button>
                       <button class="btn btn-sm btn-danger">差し戻し</button>
@@ -542,12 +383,8 @@
                   <div class="quote-card">
                     <div class="factory-name">🏭 青島林業</div>
                     <div class="quote-amount">¥3,050,000</div>
-                    <div class="quote-detail">単価: ¥30,500/本</div>
-                    <div class="quote-detail">納期: 4週間</div>
-                    <div class="quote-detail">備考: 急ぎ対応可</div>
-                    <div style="margin-top:12px">
-                      <span class="badge badge-success">回答済み</span>
-                    </div>
+                    <div class="quote-detail">単価: ¥30,500/本</div><div class="quote-detail">納期: 4週間</div><div class="quote-detail">備考: 急ぎ対応可</div>
+                    <div style="margin-top:12px"><span class="badge badge-success">回答済み</span></div>
                     <div style="margin-top:12px;display:flex;gap:6px">
                       <button class="btn btn-sm btn-success">合意</button>
                       <button class="btn btn-sm btn-danger">差し戻し</button>
@@ -557,117 +394,44 @@
                     <div class="factory-name">🏭 上海合板工場</div>
                     <div class="quote-amount" style="color:var(--text-light)">-</div>
                     <div class="quote-detail">未回答</div>
-                    <div style="margin-top:12px">
-                      <span class="badge badge-gray">回答待ち</span>
-                    </div>
+                    <div style="margin-top:12px"><span class="badge badge-gray">回答待ち</span></div>
                   </div>
                 </div>
               </div>
             </div>
-
-            <!-- Customer Quote Submission -->
             <div class="card">
-              <div class="card-header">
-                <h3>お客さんへの見積もり提出</h3>
-              </div>
+              <div class="card-header"><h3>次のアクション：お客さんへの見積もり提出</h3></div>
               <div class="card-body">
-                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
-                  工場の見積もりを元に、お客さんに提出する金額を手入力してください。
-                </p>
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">工場の見積もりを元に、お客さんに提出する金額を手入力してください。</p>
                 <div class="form-row">
-                  <div class="form-group">
-                    <label>提出金額（税抜）<span class="required">*</span></label>
-                    <input type="text" class="form-control" placeholder="例: 3,500,000" value="3,500,000">
-                  </div>
-                  <div class="form-group">
-                    <label>提出先</label>
-                    <input type="text" class="form-control" value="山田建設株式会社" readonly style="background:#f8fafc">
-                  </div>
+                  <div class="form-group"><label>提出金額（税抜）<span class="required">*</span></label><input type="text" class="form-control" placeholder="例: 3,500,000" value="3,500,000"></div>
+                  <div class="form-group"><label>提出先</label><input type="text" class="form-control" value="山田建設株式会社" readonly style="background:#f8fafc"></div>
                 </div>
-                <div class="form-group">
-                  <label>備考（お客さん向け）</label>
-                  <textarea class="form-control" placeholder="納期、条件等の補足"></textarea>
-                </div>
-                <button class="btn btn-primary">見積もりを提出する</button>
+                <div class="form-group"><label>備考（お客さん向け）</label><textarea class="form-control" placeholder="納期、条件等の補足"></textarea></div>
+                <button class="btn btn-primary btn-lg">見積もりを提出する</button>
               </div>
             </div>
           </div>
-
           <div>
-            <!-- Stakeholders -->
             <div class="card">
-              <div class="card-header">
-                <h3>関係者</h3>
-                <button class="btn btn-sm btn-secondary" onclick="document.getElementById('modal-stakeholder').classList.add('active')">＋ 追加</button>
-              </div>
+              <div class="card-header"><h3>関係者</h3></div>
               <div class="card-body">
                 <div class="activity-list">
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--primary)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text"><strong>田中 太郎</strong></div>
-                      <div class="activity-time">自社担当者</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--success)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text"><strong>山田 一郎</strong></div>
-                      <div class="activity-time">山田建設株式会社（お客さん）</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--warning)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text"><strong>Wang Wei</strong></div>
-                      <div class="activity-time">大連木材工場</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--warning)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text"><strong>Li Ming</strong></div>
-                      <div class="activity-time">青島林業</div>
-                    </div>
-                  </div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>山田 一郎</strong></div><div class="activity-time">山田建設株式会社（お客さん）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Wang Wei</strong></div><div class="activity-time">大連木材工場</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Li Ming</strong></div><div class="activity-time">青島林業</div></div></div>
                 </div>
-                <p style="font-size:11px;color:var(--text-light);margin-top:12px">※ 受注確定後に港の関係者を追加</p>
               </div>
             </div>
-
-            <!-- Activity Log -->
             <div class="card">
               <div class="card-header"><h3>履歴</h3></div>
               <div class="card-body">
                 <div class="activity-list">
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--success)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text">青島林業が見積もりを提出</div>
-                      <div class="activity-time">2024/01/15 14:30</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--success)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text">大連木材工場が見積もりを提出</div>
-                      <div class="activity-time">2024/01/14 10:15</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot" style="background:var(--primary)"></div>
-                    <div class="activity-content">
-                      <div class="activity-text">見積もり依頼を3工場に送信</div>
-                      <div class="activity-time">2024/01/12 09:00</div>
-                    </div>
-                  </div>
-                  <div class="activity-item">
-                    <div class="activity-dot"></div>
-                    <div class="activity-content">
-                      <div class="activity-text">案件を登録</div>
-                      <div class="activity-time">2024/01/10 15:45</div>
-                    </div>
-                  </div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">青島林業が見積もりを提出</div><div class="activity-time">2024/01/15 14:30</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">大連木材工場が見積もりを提出</div><div class="activity-time">2024/01/14 10:15</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">見積もり依頼を3工場に送信</div><div class="activity-time">2024/01/12 09:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">案件を登録</div><div class="activity-time">2024/01/10 15:45</div></div></div>
                 </div>
               </div>
             </div>
@@ -675,404 +439,524 @@
         </div>
       </div>
 
-      <!-- ========== Quote Review ========== -->
-      <div class="page" id="page-quote-review">
-        <div class="tabs">
-          <button class="tab-btn active">工場からの見積もり (3)</button>
-          <button class="tab-btn">顧客への見積もり提出 (2)</button>
-          <button class="tab-btn">差し戻し (1)</button>
+      <!-- ========== #C-2024-006: 差し戻し ========== -->
+      <div class="page" id="page-case-C006">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-006 ウォールナット板 40枚</h3>
+          <span class="badge badge-danger">差し戻し</span>
         </div>
-
         <div class="card">
-          <div class="card-body" style="padding:0">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>案件</th>
-                    <th>工場</th>
-                    <th>見積もり金額</th>
-                    <th>単価</th>
-                    <th>納期</th>
-                    <th>提出日</th>
-                    <th>ステータス</th>
-                    <th>アクション</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>#C-2024-001 ヒノキ角材</td>
-                    <td>大連木材工場</td>
-                    <td><strong>¥2,800,000</strong></td>
-                    <td>¥28,000/本</td>
-                    <td>6週間</td>
-                    <td>2024/01/14</td>
-                    <td><span class="badge badge-warning">確認待ち</span></td>
-                    <td>
-                      <button class="btn btn-sm btn-success">合意</button>
-                      <button class="btn btn-sm btn-danger">差し戻し</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#C-2024-001 ヒノキ角材</td>
-                    <td>青島林業</td>
-                    <td><strong>¥3,050,000</strong></td>
-                    <td>¥30,500/本</td>
-                    <td>4週間</td>
-                    <td>2024/01/15</td>
-                    <td><span class="badge badge-warning">確認待ち</span></td>
-                    <td>
-                      <button class="btn btn-sm btn-success">合意</button>
-                      <button class="btn btn-sm btn-danger">差し戻し</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#C-2024-006 ウォールナット板</td>
-                    <td>大連木材工場</td>
-                    <td><strong>¥4,200,000</strong></td>
-                    <td>¥105,000/枚</td>
-                    <td>8週間</td>
-                    <td>2024/01/14</td>
-                    <td><span class="badge badge-warning">確認待ち</span></td>
-                    <td>
-                      <button class="btn btn-sm btn-success">合意</button>
-                      <button class="btn btn-sm btn-danger">差し戻し</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========== Order Management ========== -->
-      <div class="page" id="page-order-manage">
-        <div class="tabs">
-          <button class="tab-btn active">受注一覧</button>
-          <button class="tab-btn">発注管理</button>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>受注確定済み案件</h3>
-          </div>
-          <div class="card-body" style="padding:0">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>案件ID</th>
-                    <th>案件名</th>
-                    <th>お客さん</th>
-                    <th>受注金額</th>
-                    <th>工場</th>
-                    <th>発注状況</th>
-                    <th>契約状況</th>
-                    <th>アクション</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><a>#C-2024-004</a></td>
-                    <td>ケヤキ丸太 30本</td>
-                    <td>高橋木材店</td>
-                    <td>¥5,600,000</td>
-                    <td>大連木材工場</td>
-                    <td><span class="badge badge-gray">未発注</span></td>
-                    <td>-</td>
-                    <td><button class="btn btn-sm btn-primary">発注する</button></td>
-                  </tr>
-                  <tr>
-                    <td><a>#C-2024-002</a></td>
-                    <td>スギ板材 50m³</td>
-                    <td>佐藤工務店</td>
-                    <td>¥3,200,000</td>
-                    <td>青島林業</td>
-                    <td><span class="badge badge-success">発注済み</span></td>
-                    <td><span class="badge badge-success">契約確認済み</span></td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
-                  </tr>
-                  <tr>
-                    <td><a>#C-2024-003</a></td>
-                    <td>合板 200枚</td>
-                    <td>鈴木ハウス</td>
-                    <td>¥1,800,000</td>
-                    <td>上海合板工場</td>
-                    <td><span class="badge badge-success">発注済み</span></td>
-                    <td><span class="badge badge-success">契約確認済み</span></td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Order Confirmation Document Preview -->
-        <div class="card" style="max-width:700px;margin-top:24px">
-          <div class="card-header">
-            <h3>受注確認書プレビュー</h3>
-            <span class="badge badge-info">自動生成</span>
-          </div>
-          <div class="card-body" style="background:#fafafa;border:1px dashed var(--border);border-radius:6px;padding:24px">
-            <div style="text-align:center;margin-bottom:24px">
-              <h3 style="font-size:18px">受注確認書</h3>
-              <p style="font-size:12px;color:var(--text-secondary)">Order Confirmation</p>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">発行日</div>
-              <div class="detail-value">2024年1月16日</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">案件番号</div>
-              <div class="detail-value">#C-2024-004</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">お客さん</div>
-              <div class="detail-value">高橋木材店 御中</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">商品</div>
-              <div class="detail-value">ケヤキ丸太 30本</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">金額</div>
-              <div class="detail-value">¥5,600,000（税抜）</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">支払条件</div>
-              <div class="detail-value">月末締め翌月末払い</div>
-            </div>
-            <div class="detail-row">
-              <div class="detail-label">引渡方法</div>
-              <div class="detail-value">指定倉庫渡し</div>
-            </div>
-            <p style="font-size:11px;color:var(--text-light);margin-top:16px">※ マスタ設定に基づいて自動入力されています</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- ========== Shipping ========== -->
-      <div class="page" id="page-shipping">
-        <div class="tabs">
-          <button class="tab-btn active">生産・出荷状況</button>
-          <button class="tab-btn">書類管理</button>
-          <button class="tab-btn">入荷・引渡</button>
-        </div>
-
-        <div class="card">
-          <div class="card-body" style="padding:0">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>案件ID</th>
-                    <th>案件名</th>
-                    <th>工場</th>
-                    <th>生産ステータス</th>
-                    <th>出荷予定日</th>
-                    <th>到着予定日</th>
-                    <th>書類</th>
-                    <th>アクション</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><a>#C-2024-002</a></td>
-                    <td>スギ板材 50m³</td>
-                    <td>青島林業</td>
-                    <td><span class="badge badge-success">生産中</span></td>
-                    <td>2024/02/10</td>
-                    <td>2024/02/25</td>
-                    <td><span class="badge badge-gray">未提出</span></td>
-                    <td><button class="btn btn-sm btn-secondary">詳細</button></td>
-                  </tr>
-                  <tr>
-                    <td><a>#C-2024-003</a></td>
-                    <td>合板 200枚</td>
-                    <td>上海合板工場</td>
-                    <td><span class="badge badge-info">出荷済み</span></td>
-                    <td>2024/01/10</td>
-                    <td>2024/01/20</td>
-                    <td><span class="badge badge-success">提出済み</span></td>
-                    <td>
-                      <button class="btn btn-sm btn-secondary">詳細</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Document Upload -->
-        <div class="card" style="max-width:700px;margin-top:24px">
-          <div class="card-header">
-            <h3>書類を港に提出</h3>
-          </div>
+          <div class="card-header"><h3>ワークフロー</h3></div>
           <div class="card-body">
-            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
-              出航後、工場から受け取ったパッキングリスト等の書類を港（倉庫）に送付してください。
-            </p>
-            <div class="form-group">
-              <label>対象案件</label>
-              <select class="form-control">
-                <option>#C-2024-003 合板 200枚</option>
-              </select>
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step active"><div class="workflow-dot" style="background:var(--danger);box-shadow:0 0 0 4px rgba(220,38,38,0.2)">!</div><div class="workflow-label" style="color:var(--danger)">見積もり回答（差し戻し）</div></div>
+              <div class="workflow-step"><div class="workflow-dot">4</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
             </div>
-            <div class="form-group">
-              <label>送付先の港 / 倉庫</label>
-              <select class="form-control">
-                <option>横浜港倉庫</option>
-                <option>神戸港倉庫</option>
-                <option>名古屋港倉庫</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>書類アップロード</label>
-              <div class="file-upload">
-                <div class="upload-icon">📄</div>
-                <div class="upload-text">パッキングリスト等のPDFをドラッグ&ドロップ<br>またはクリックしてファイルを選択</div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>案件情報</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">案件名</div><div class="detail-value">ウォールナット板 40枚</div></div>
+                <div class="detail-row"><div class="detail-label">商品カテゴリ</div><div class="detail-value">板材</div></div>
+                <div class="detail-row"><div class="detail-label">樹種</div><div class="detail-value">ウォールナット</div></div>
+                <div class="detail-row"><div class="detail-label">数量</div><div class="detail-value">40枚</div></div>
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">伊藤インテリア</div></div>
               </div>
             </div>
-            <div class="form-group">
-              <label>備考</label>
-              <textarea class="form-control" placeholder="補足事項があれば記入"></textarea>
+            <div class="card" style="border-color:var(--danger)">
+              <div class="card-header" style="background:#fee2e2"><h3 style="color:var(--danger)">差し戻しされた見積もり</h3></div>
+              <div class="card-body">
+                <div class="quote-card" style="border-color:var(--danger);background:#fff5f5">
+                  <div class="factory-name">🏭 大連木材工場</div>
+                  <div class="quote-amount" style="color:var(--danger)">¥4,200,000</div>
+                  <div class="quote-detail">単価: ¥105,000/枚</div><div class="quote-detail">納期: 8週間</div>
+                  <div style="margin-top:12px"><span class="badge badge-danger">差し戻し済み</span></div>
+                  <div style="margin-top:8px;padding:8px 12px;background:#fee2e2;border-radius:6px;font-size:12px;color:var(--danger)">
+                    <strong>差し戻し理由：</strong>金額が予算を超過。¥3,500,000以内で再見積もりをお願いします。
+                  </div>
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);margin-top:16px">工場からの再見積もりを待っています。</p>
+              </div>
             </div>
-            <button class="btn btn-primary">書類を送付する</button>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--danger)"></div><div class="activity-content"><div class="activity-text">見積もりを差し戻し（金額超過）</div><div class="activity-time">2024/01/14 16:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">大連木材工場が見積もりを提出</div><div class="activity-time">2024/01/13 11:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">見積もり依頼を送信</div><div class="activity-time">2024/01/10 09:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot"></div><div class="activity-content"><div class="activity-text">案件を登録</div><div class="activity-time">2024/01/08 14:00</div></div></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- ========== Master ========== -->
+      <!-- ========== #C-2024-004: 受注確定 ========== -->
+      <div class="page" id="page-case-C004">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-004 ケヤキ丸太 30本</h3>
+          <span class="badge badge-primary">受注確定</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step active"><div class="workflow-dot">5</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step"><div class="workflow-dot">6</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step"><div class="workflow-dot">7</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>受注確認書</h3><span class="badge badge-success">送付済み</span></div>
+              <div class="card-body" style="background:#fafafa;border:1px dashed var(--border);border-radius:6px;padding:24px">
+                <div style="text-align:center;margin-bottom:20px"><h3 style="font-size:18px">受注確認書</h3><p style="font-size:12px;color:var(--text-secondary)">Order Confirmation</p></div>
+                <div class="detail-row"><div class="detail-label">案件番号</div><div class="detail-value">#C-2024-004</div></div>
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">高橋木材店 御中</div></div>
+                <div class="detail-row"><div class="detail-label">商品</div><div class="detail-value">ケヤキ丸太 30本</div></div>
+                <div class="detail-row"><div class="detail-label">金額</div><div class="detail-value">¥5,600,000（税抜）</div></div>
+                <div class="detail-row"><div class="detail-label">支払条件</div><div class="detail-value">月末締め翌月末払い</div></div>
+                <div class="detail-row"><div class="detail-label">引渡方法</div><div class="detail-value">指定倉庫渡し</div></div>
+                <p style="font-size:11px;color:var(--text-light);margin-top:16px">※ マスタ設定に基づいて自動入力</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>次のアクション：工場に発注する</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">発注先工場</div><div class="detail-value">大連木材工場</div></div>
+                <div class="detail-row"><div class="detail-label">発注金額</div><div class="detail-value">¥4,500,000</div></div>
+                <p style="font-size:13px;color:var(--text-secondary);margin:16px 0">発注ボタンを押すまで工場には発注されません。</p>
+                <button class="btn btn-primary btn-lg">工場に発注する</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>関係者</h3><button class="btn btn-sm btn-secondary">＋ 港を追加</button></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>高橋 三郎</strong></div><div class="activity-time">高橋木材店（お客さん）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Wang Wei</strong></div><div class="activity-time">大連木材工場</div></div></div>
+                </div>
+                <p style="font-size:11px;color:var(--text-light);margin-top:12px">※ 受注確定後、港の関係者を追加してください</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">高橋木材店が注文を確定</div><div class="activity-time">2024/01/12 14:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">顧客へ見積もりを提出（¥5,600,000）</div><div class="activity-time">2024/01/10 11:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">大連木材工場の見積もりに合意</div><div class="activity-time">2024/01/08 16:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== #C-2024-002: 生産中 ========== -->
+      <div class="page" id="page-case-C002">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-002 スギ板材 50m³</h3>
+          <span class="badge badge-success">生産中</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step active"><div class="workflow-dot">8</div><div class="workflow-label">生産中</div></div>
+              <div class="workflow-step"><div class="workflow-dot">9</div><div class="workflow-label">出荷</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>生産状況</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">工場</div><div class="detail-value">青島林業</div></div>
+                <div class="detail-row"><div class="detail-label">商品</div><div class="detail-value">スギ板材 50m³</div></div>
+                <div class="detail-row"><div class="detail-label">発注金額</div><div class="detail-value">¥2,400,000</div></div>
+                <div class="detail-row"><div class="detail-label">受注金額</div><div class="detail-value">¥3,200,000</div></div>
+                <div class="detail-row"><div class="detail-label">生産開始日</div><div class="detail-value">2024年1月12日</div></div>
+                <div class="detail-row"><div class="detail-label">出荷予定日</div><div class="detail-value">2024年2月10日</div></div>
+                <div class="detail-row"><div class="detail-label">到着予定日</div><div class="detail-value">2024年2月25日</div></div>
+              </div>
+            </div>
+            <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:20px;margin-bottom:20px">
+              <p style="font-size:14px;font-weight:600;color:var(--success);margin-bottom:4px">✓ 工場が生産を開始しました</p>
+              <p style="font-size:13px;color:var(--text-secondary)">工場が出荷ボタンを押すまでお待ちください。出荷後、書類を港に送付する必要があります。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>関係者</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>佐藤 次郎</strong></div><div class="activity-time">佐藤工務店（お客さん）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Li Ming</strong></div><div class="activity-time">青島林業（工場）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--info)"></div><div class="activity-content"><div class="activity-text"><strong>港 太郎</strong></div><div class="activity-time">横浜港倉庫（港）</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">青島林業が生産を開始</div><div class="activity-time">2024/01/12 09:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">青島林業が契約を確認 → 契約書送付</div><div class="activity-time">2024/01/10 15:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">工場に発注</div><div class="activity-time">2024/01/09 10:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== #C-2024-003: 出荷済み ========== -->
+      <div class="page" id="page-case-C003">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-003 合板 200枚</h3>
+          <span class="badge badge-info">出荷済み</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">生産完了</div></div>
+              <div class="workflow-step active"><div class="workflow-dot">9</div><div class="workflow-label">出荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>出荷・輸送情報</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">工場</div><div class="detail-value">上海合板工場</div></div>
+                <div class="detail-row"><div class="detail-label">出荷日</div><div class="detail-value">2024年1月10日</div></div>
+                <div class="detail-row"><div class="detail-label">到着予定日</div><div class="detail-value">2024年1月20日</div></div>
+                <div class="detail-row"><div class="detail-label">到着港</div><div class="detail-value">横浜港</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>次のアクション：書類を港に提出</h3></div>
+              <div class="card-body">
+                <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">出航後、工場から受け取ったパッキングリスト等の書類を港（倉庫）に送付してください。</p>
+                <div class="form-group"><label>送付先の港 / 倉庫</label>
+                  <select class="form-control"><option>横浜港倉庫</option><option>神戸港倉庫</option></select>
+                </div>
+                <div class="form-group">
+                  <label>書類アップロード</label>
+                  <div class="file-upload"><div class="upload-icon">📄</div><div class="upload-text">パッキングリスト等のPDFをドラッグ&ドロップ<br>またはクリックしてファイルを選択</div></div>
+                </div>
+                <div class="form-group"><label>備考</label><textarea class="form-control" placeholder="補足事項があれば記入"></textarea></div>
+                <button class="btn btn-primary btn-lg">書類を送付する</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>関係者</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text"><strong>田中 太郎</strong></div><div class="activity-time">自社担当者</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text"><strong>鈴木 花子</strong></div><div class="activity-time">鈴木ハウス（お客さん）</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-content"><div class="activity-text"><strong>Zhang Lei</strong></div><div class="activity-time">上海合板工場</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--info)"></div><div class="activity-content"><div class="activity-text"><strong>港 太郎</strong></div><div class="activity-time">横浜港倉庫</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--info)"></div><div class="activity-content"><div class="activity-text">上海合板工場が出荷</div><div class="activity-time">2024/01/10 08:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">生産完了</div><div class="activity-time">2024/01/08 17:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== #C-2024-007: 入荷済み ========== -->
+      <div class="page" id="page-case-C007">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-007 ラワン合板 100枚</h3>
+          <span class="badge" style="background:#e0e7ff;color:#4338ca">入荷済み</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">生産完了</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">出荷済み</div></div>
+              <div class="workflow-step active"><div class="workflow-dot">10</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step"><div class="workflow-dot">11</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>入荷情報</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">入荷日</div><div class="detail-value">2024年1月18日</div></div>
+                <div class="detail-row"><div class="detail-label">港 / 倉庫</div><div class="detail-value">横浜港倉庫</div></div>
+                <div class="detail-row"><div class="detail-label">保管場所</div><div class="detail-value">A棟 2F-08</div></div>
+                <div class="detail-row"><div class="detail-label">状態</div><div class="detail-value">良好</div></div>
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">田村住宅</div></div>
+              </div>
+            </div>
+            <div style="background:#f0f9ff;border:1px solid #93c5fd;border-radius:8px;padding:20px">
+              <p style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:4px">📦 港に入荷済み</p>
+              <p style="font-size:13px;color:var(--text-secondary)">横浜港倉庫で保管中です。お客さんへの引渡を待っています。引渡は港側で「引渡完了」ボタンを押して完了します。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:#4338ca"></div><div class="activity-content"><div class="activity-text">横浜港倉庫が入荷を確認</div><div class="activity-time">2024/01/18 10:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-content"><div class="activity-text">パッキングリストを港に送付</div><div class="activity-time">2024/01/12 14:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--info)"></div><div class="activity-content"><div class="activity-text">工場が出荷</div><div class="activity-time">2024/01/08 08:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== #C-2024-008: 引渡済み ========== -->
+      <div class="page" id="page-case-C008">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <button class="btn btn-secondary btn-sm" onclick="showPage('cases')">← 案件一覧</button>
+          <h3 style="font-size:18px">#C-2024-008 杉板 120枚</h3>
+          <span class="badge" style="background:#e8e8e8;color:#444">引渡済み</span>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>ワークフロー</h3></div>
+          <div class="card-body">
+            <div class="workflow">
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">案件登録</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり依頼</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">見積もり回答</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">顧客へ見積もり提出</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">受注確定</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">工場へ発注</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">契約確認</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">生産完了</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">出荷済み</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">入荷済み</div></div>
+              <div class="workflow-step completed"><div class="workflow-dot">✓</div><div class="workflow-label">引渡済み</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>取引完了情報</h3></div>
+              <div class="card-body">
+                <div class="detail-row"><div class="detail-label">お客さん</div><div class="detail-value">中村建設</div></div>
+                <div class="detail-row"><div class="detail-label">商品</div><div class="detail-value">杉板 120枚</div></div>
+                <div class="detail-row"><div class="detail-label">受注金額</div><div class="detail-value">¥1,200,000</div></div>
+                <div class="detail-row"><div class="detail-label">工場</div><div class="detail-value">青島林業</div></div>
+                <div class="detail-row"><div class="detail-label">引渡日</div><div class="detail-value">2024年1月20日</div></div>
+                <div class="detail-row"><div class="detail-label">引渡方法</div><div class="detail-value">お客さん引き取り</div></div>
+              </div>
+            </div>
+            <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:20px">
+              <p style="font-size:14px;font-weight:600;color:var(--success);margin-bottom:4px">✅ この案件は完了しました</p>
+              <p style="font-size:13px;color:var(--text-secondary)">すべてのワークフローが完了し、お客さんへの引渡が完了しています。</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="card-header"><h3>履歴</h3></div>
+              <div class="card-body">
+                <div class="activity-list">
+                  <div class="activity-item"><div class="activity-dot" style="background:#444"></div><div class="activity-content"><div class="activity-text">中村建設へ引渡完了</div><div class="activity-time">2024/01/20 15:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:#4338ca"></div><div class="activity-content"><div class="activity-text">横浜港倉庫に入荷</div><div class="activity-time">2024/01/16 10:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--info)"></div><div class="activity-content"><div class="activity-text">工場が出荷</div><div class="activity-time">2024/01/05 08:00</div></div></div>
+                  <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-content"><div class="activity-text">生産開始</div><div class="activity-time">2023/12/20 09:00</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== New Case (same as before) ========== -->
+      <div class="page" id="page-case-new">
+        <div class="card" style="max-width:800px">
+          <div class="card-header"><h3>新規案件登録</h3></div>
+          <div class="card-body">
+            <div class="form-group"><label>案件名 <span class="required">*</span></label><input type="text" class="form-control" placeholder="例：ヒノキ角材 100本"></div>
+            <div class="form-row">
+              <div class="form-group"><label>商品カテゴリ <span class="required">*</span></label>
+                <select class="form-control"><option value="">選択してください</option><option>角材</option><option>板材</option><option>合板</option><option>丸太</option><option>集成材</option><option>その他</option></select>
+              </div>
+              <div class="form-group"><label>樹種</label><input type="text" class="form-control" placeholder="例：ヒノキ"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>数量 <span class="required">*</span></label><input type="text" class="form-control" placeholder="例：100本 / 50m³"></div>
+              <div class="form-group"><label>希望納期</label><input type="date" class="form-control"></div>
+            </div>
+            <div class="form-group"><label>仕様・備考</label><textarea class="form-control" placeholder="サイズ、等級、加工方法などの詳細"></textarea></div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:24px 0">
+            <h4 style="font-size:14px;margin-bottom:16px">関係者の登録</h4>
+            <div class="form-group"><label>お客さん（クライアント）<span class="required">*</span></label>
+              <select class="form-control"><option value="">選択してください</option><option>山田建設株式会社</option><option>佐藤工務店</option><option>鈴木ハウス</option><option>高橋木材店</option><option>渡辺リフォーム</option><option>伊藤インテリア</option></select>
+              <div class="form-hint">※ 事前にアプリに登録済みのお客さんから選択</div>
+            </div>
+            <div class="form-group"><label>見積もり依頼先の工場（複数選択可）</label>
+              <div class="checkbox-group">
+                <label><input type="checkbox"> 大連木材工場（中国・大連）</label>
+                <label><input type="checkbox"> 青島林業（中国・青島）</label>
+                <label><input type="checkbox"> 上海合板工場（中国・上海）</label>
+                <label><input type="checkbox"> ハノイ木材（ベトナム・ハノイ）</label>
+                <label><input type="checkbox"> ジャカルタ木業（インドネシア・ジャカルタ）</label>
+              </div>
+            </div>
+            <div class="form-group"><label>自社担当者</label>
+              <select class="form-control"><option>田中 太郎（自分）</option><option>山本 次郎</option><option>木村 花子</option></select>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:24px">
+              <button class="btn btn-primary btn-lg">案件を登録する</button>
+              <button class="btn btn-secondary btn-lg">下書き保存</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Quote Review (same) ========== -->
+      <div class="page" id="page-quote-review">
+        <div class="tabs"><button class="tab-btn active">工場からの見積もり (3)</button><button class="tab-btn">顧客への見積もり提出 (2)</button><button class="tab-btn">差し戻し (1)</button></div>
+        <div class="card"><div class="card-body" style="padding:0"><div class="table-wrap"><table>
+          <thead><tr><th>案件</th><th>工場</th><th>見積もり金額</th><th>単価</th><th>納期</th><th>提出日</th><th>ステータス</th><th>アクション</th></tr></thead>
+          <tbody>
+            <tr><td>#C-2024-001 ヒノキ角材</td><td>大連木材工場</td><td><strong>¥2,800,000</strong></td><td>¥28,000/本</td><td>6週間</td><td>2024/01/14</td><td><span class="badge badge-warning">確認待ち</span></td><td><button class="btn btn-sm btn-success">合意</button> <button class="btn btn-sm btn-danger">差し戻し</button></td></tr>
+            <tr><td>#C-2024-001 ヒノキ角材</td><td>青島林業</td><td><strong>¥3,050,000</strong></td><td>¥30,500/本</td><td>4週間</td><td>2024/01/15</td><td><span class="badge badge-warning">確認待ち</span></td><td><button class="btn btn-sm btn-success">合意</button> <button class="btn btn-sm btn-danger">差し戻し</button></td></tr>
+            <tr><td>#C-2024-006 ウォールナット板</td><td>大連木材工場</td><td><strong>¥4,200,000</strong></td><td>¥105,000/枚</td><td>8週間</td><td>2024/01/14</td><td><span class="badge badge-warning">確認待ち</span></td><td><button class="btn btn-sm btn-success">合意</button> <button class="btn btn-sm btn-danger">差し戻し</button></td></tr>
+          </tbody>
+        </table></div></div></div>
+      </div>
+
+      <!-- ========== Order Management (same) ========== -->
+      <div class="page" id="page-order-manage">
+        <div class="tabs"><button class="tab-btn active">受注一覧</button><button class="tab-btn">発注管理</button></div>
+        <div class="card"><div class="card-header"><h3>受注確定済み案件</h3></div><div class="card-body" style="padding:0"><div class="table-wrap"><table>
+          <thead><tr><th>案件ID</th><th>案件名</th><th>お客さん</th><th>受注金額</th><th>工場</th><th>発注状況</th><th>契約状況</th><th>アクション</th></tr></thead>
+          <tbody>
+            <tr><td><a>#C-2024-004</a></td><td>ケヤキ丸太 30本</td><td>高橋木材店</td><td>¥5,600,000</td><td>大連木材工場</td><td><span class="badge badge-gray">未発注</span></td><td>-</td><td><button class="btn btn-sm btn-primary">発注する</button></td></tr>
+            <tr><td><a>#C-2024-002</a></td><td>スギ板材 50m³</td><td>佐藤工務店</td><td>¥3,200,000</td><td>青島林業</td><td><span class="badge badge-success">発注済み</span></td><td><span class="badge badge-success">契約確認済み</span></td><td><button class="btn btn-sm btn-secondary">詳細</button></td></tr>
+            <tr><td><a>#C-2024-003</a></td><td>合板 200枚</td><td>鈴木ハウス</td><td>¥1,800,000</td><td>上海合板工場</td><td><span class="badge badge-success">発注済み</span></td><td><span class="badge badge-success">契約確認済み</span></td><td><button class="btn btn-sm btn-secondary">詳細</button></td></tr>
+          </tbody>
+        </table></div></div></div>
+      </div>
+
+      <!-- ========== Shipping (same) ========== -->
+      <div class="page" id="page-shipping">
+        <div class="tabs"><button class="tab-btn active">生産・出荷状況</button><button class="tab-btn">書類管理</button><button class="tab-btn">入荷・引渡</button></div>
+        <div class="card"><div class="card-body" style="padding:0"><div class="table-wrap"><table>
+          <thead><tr><th>案件ID</th><th>案件名</th><th>工場</th><th>生産ステータス</th><th>出荷予定日</th><th>到着予定日</th><th>書類</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><a>#C-2024-002</a></td><td>スギ板材 50m³</td><td>青島林業</td><td><span class="badge badge-success">生産中</span></td><td>2024/02/10</td><td>2024/02/25</td><td><span class="badge badge-gray">未提出</span></td><td><button class="btn btn-sm btn-secondary" onclick="showPage('case-C002')">詳細</button></td></tr>
+            <tr><td><a>#C-2024-003</a></td><td>合板 200枚</td><td>上海合板工場</td><td><span class="badge badge-info">出荷済み</span></td><td>2024/01/10</td><td>2024/01/20</td><td><span class="badge badge-success">提出済み</span></td><td><button class="btn btn-sm btn-secondary" onclick="showPage('case-C003')">詳細</button></td></tr>
+          </tbody>
+        </table></div></div></div>
+      </div>
+
+      <!-- ========== Master (same) ========== -->
       <div class="page" id="page-master">
         <div class="tabs">
           <button class="tab-btn active" onclick="showMasterTab('confirm')">受注確認書テンプレート</button>
           <button class="tab-btn" onclick="showMasterTab('contract')">契約書テンプレート</button>
         </div>
-
         <div id="master-confirm">
-          <div class="card">
-            <div class="card-header">
-              <h3>受注確認書テンプレート（自社 ↔ クライアント間）</h3>
-              <button class="btn btn-sm btn-primary">＋ 新規テンプレート</button>
-            </div>
-            <div class="card-body" style="padding:0">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>お客さん</th>
-                      <th>支払条件</th>
-                      <th>引渡方法</th>
-                      <th>特記事項</th>
-                      <th>最終更新</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>山田建設株式会社</strong></td>
-                      <td>月末締め翌月末払い</td>
-                      <td>現場渡し</td>
-                      <td>検品後7日以内に連絡</td>
-                      <td>2024/01/05</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>佐藤工務店</strong></td>
-                      <td>前払い50%、納品時50%</td>
-                      <td>倉庫渡し</td>
-                      <td>-</td>
-                      <td>2024/01/03</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>鈴木ハウス</strong></td>
-                      <td>月末締め翌月末払い</td>
-                      <td>指定倉庫渡し</td>
-                      <td>品質証明書必須</td>
-                      <td>2023/12/20</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>高橋木材店</strong></td>
-                      <td>月末締め翌月末払い</td>
-                      <td>指定倉庫渡し</td>
-                      <td>-</td>
-                      <td>2023/12/15</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <div class="card"><div class="card-header"><h3>受注確認書テンプレート（自社 ↔ クライアント間）</h3><button class="btn btn-sm btn-primary">＋ 新規テンプレート</button></div>
+          <div class="card-body" style="padding:0"><div class="table-wrap"><table>
+            <thead><tr><th>お客さん</th><th>支払条件</th><th>引渡方法</th><th>特記事項</th><th>最終更新</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>山田建設株式会社</strong></td><td>月末締め翌月末払い</td><td>現場渡し</td><td>検品後7日以内に連絡</td><td>2024/01/05</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>佐藤工務店</strong></td><td>前払い50%、納品時50%</td><td>倉庫渡し</td><td>-</td><td>2024/01/03</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>鈴木ハウス</strong></td><td>月末締め翌月末払い</td><td>指定倉庫渡し</td><td>品質証明書必須</td><td>2023/12/20</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>高橋木材店</strong></td><td>月末締め翌月末払い</td><td>指定倉庫渡し</td><td>-</td><td>2023/12/15</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+            </tbody>
+          </table></div></div></div>
         </div>
-
         <div id="master-contract" style="display:none">
-          <div class="card">
-            <div class="card-header">
-              <h3>契約書テンプレート（自社 ↔ 工場間）</h3>
-              <button class="btn btn-sm btn-primary">＋ 新規テンプレート</button>
-            </div>
-            <div class="card-body" style="padding:0">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>工場</th>
-                      <th>国</th>
-                      <th>決済通貨</th>
-                      <th>決済条件</th>
-                      <th>品質基準</th>
-                      <th>最終更新</th>
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>大連木材工場</strong></td>
-                      <td>中国</td>
-                      <td>USD</td>
-                      <td>T/T（電信送金）</td>
-                      <td>JAS規格準拠</td>
-                      <td>2024/01/05</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>青島林業</strong></td>
-                      <td>中国</td>
-                      <td>USD</td>
-                      <td>L/C（信用状）</td>
-                      <td>JAS規格準拠</td>
-                      <td>2024/01/02</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>上海合板工場</strong></td>
-                      <td>中国</td>
-                      <td>USD</td>
-                      <td>T/T（電信送金）</td>
-                      <td>自社基準</td>
-                      <td>2023/12/28</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                    <tr>
-                      <td><strong>ハノイ木材</strong></td>
-                      <td>ベトナム</td>
-                      <td>USD</td>
-                      <td>T/T（電信送金）</td>
-                      <td>JAS規格準拠</td>
-                      <td>2023/12/20</td>
-                      <td><button class="btn btn-sm btn-secondary">編集</button></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <div class="card"><div class="card-header"><h3>契約書テンプレート（自社 ↔ 工場間）</h3><button class="btn btn-sm btn-primary">＋ 新規テンプレート</button></div>
+          <div class="card-body" style="padding:0"><div class="table-wrap"><table>
+            <thead><tr><th>工場</th><th>国</th><th>決済通貨</th><th>決済条件</th><th>品質基準</th><th>最終更新</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>大連木材工場</strong></td><td>中国</td><td>USD</td><td>T/T（電信送金）</td><td>JAS規格準拠</td><td>2024/01/05</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>青島林業</strong></td><td>中国</td><td>USD</td><td>L/C（信用状）</td><td>JAS規格準拠</td><td>2024/01/02</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>上海合板工場</strong></td><td>中国</td><td>USD</td><td>T/T（電信送金）</td><td>自社基準</td><td>2023/12/28</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+              <tr><td><strong>ハノイ木材</strong></td><td>ベトナム</td><td>USD</td><td>T/T（電信送金）</td><td>JAS規格準拠</td><td>2023/12/20</td><td><button class="btn btn-sm btn-secondary">編集</button></td></tr>
+            </tbody>
+          </table></div></div></div>
         </div>
       </div>
 
@@ -1080,64 +964,28 @@
   </div><!-- /main -->
 </div><!-- /app -->
 
-<!-- Modal: Add Stakeholder -->
-<div class="modal-overlay" id="modal-stakeholder">
-  <div class="modal">
-    <div class="modal-header">
-      <h3>関係者を追加</h3>
-      <button class="modal-close" onclick="document.getElementById('modal-stakeholder').classList.remove('active')">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="form-group">
-        <label>種別</label>
-        <select class="form-control">
-          <option>お客さん</option>
-          <option>工場</option>
-          <option>港 / 倉庫</option>
-          <option>自社担当者</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>関係者を選択</label>
-        <select class="form-control">
-          <option>横浜港倉庫 - 港太郎</option>
-          <option>神戸港倉庫 - 神戸次郎</option>
-          <option>名古屋港倉庫 - 名古屋三郎</option>
-        </select>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="document.getElementById('modal-stakeholder').classList.remove('active')">キャンセル</button>
-      <button class="btn btn-primary" onclick="document.getElementById('modal-stakeholder').classList.remove('active')">追加する</button>
-    </div>
-  </div>
-</div>
-
 <script>
-// Page Navigation
 function showPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + pageId).classList.add('active');
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
 
-  // Update sidebar active
-  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
-  event.target.closest('a')?.classList.add('active');
+  document.querySelectorAll('.sidebar-nav a[onclick]').forEach(a => a.classList.remove('active'));
+  if (event && event.target) {
+    const link = event.target.closest('a');
+    if (link && link.closest('.sidebar-nav')) link.classList.add('active');
+  }
 
-  // Update title
   const titles = {
-    'dashboard': 'ダッシュボード',
-    'cases': '案件一覧',
-    'case-new': '新規案件登録',
-    'case-detail': '案件詳細',
-    'quote-review': '見積もり管理',
-    'order-manage': '受注・発注管理',
-    'shipping': '出荷・物流',
-    'master': 'マスタ管理'
+    'dashboard': 'ダッシュボード', 'cases': '案件一覧', 'case-new': '新規案件登録',
+    'quote-review': '見積もり管理', 'order-manage': '受注・発注管理',
+    'shipping': '出荷・物流', 'master': 'マスタ管理',
+    'case-C005': '案件詳細', 'case-C001': '案件詳細', 'case-C006': '案件詳細',
+    'case-C004': '案件詳細', 'case-C002': '案件詳細', 'case-C003': '案件詳細',
+    'case-C007': '案件詳細', 'case-C008': '案件詳細'
   };
   document.getElementById('page-title').textContent = titles[pageId] || pageId;
 }
-
-// Master tabs
 function showMasterTab(tab) {
   document.getElementById('master-confirm').style.display = tab === 'confirm' ? 'block' : 'none';
   document.getElementById('master-contract').style.display = tab === 'contract' ? 'block' : 'none';
@@ -1145,8 +993,6 @@ function showMasterTab(tab) {
     btn.classList.toggle('active', (tab === 'confirm' && i === 0) || (tab === 'contract' && i === 1));
   });
 }
-
-// Language Switcher (demo)
 document.querySelectorAll('.lang-switcher button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.lang-switcher button').forEach(b => b.classList.remove('active'));

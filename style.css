@@ -23,7 +23,53 @@
   --radius: 8px;
   --shadow: 0 1px 3px rgba(0,0,0,0.08);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --role-color: #2563eb;
+  --role-bg: #1e293b;
+  --role-accent: #dbeafe;
+  --role-accent-text: #1e40af;
 }
+
+/* ===== Role Themes ===== */
+body.role-company {
+  --role-color: #2563eb;
+  --role-bg: #1e2a4a;
+  --role-accent: #dbeafe;
+  --role-accent-text: #1e40af;
+}
+body.role-factory {
+  --role-color: #d97706;
+  --role-bg: #3d2b1f;
+  --role-accent: #fef3c7;
+  --role-accent-text: #92400e;
+}
+body.role-customer {
+  --role-color: #16a34a;
+  --role-bg: #1a3a2a;
+  --role-accent: #dcfce7;
+  --role-accent-text: #166534;
+}
+body.role-port {
+  --role-color: #0891b2;
+  --role-bg: #1a3340;
+  --role-accent: #cffafe;
+  --role-accent-text: #155e75;
+}
+
+/* Role indicator in header */
+.role-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--role-accent);
+  color: var(--role-accent-text);
+  letter-spacing: 0.02em;
+}
+/* Header top accent bar */
+.header { border-top: 3px solid var(--role-color); }
 
 /* ===== Reset ===== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +89,7 @@ a:hover { text-decoration: underline; }
 /* Sidebar */
 .sidebar {
   width: var(--sidebar-width);
-  background: #1e293b;
+  background: var(--role-bg);
   color: #fff;
   position: fixed;
   top: 0; left: 0; bottom: 0;
@@ -59,7 +105,7 @@ a:hover { text-decoration: underline; }
 }
 .sidebar-header .logo {
   width: 32px; height: 32px;
-  background: var(--primary);
+  background: var(--role-color);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   font-weight: 700; font-size: 16px;
@@ -91,7 +137,7 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
 }
 .sidebar-nav a:hover { background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; }
-.sidebar-nav a.active { background: rgba(37,99,235,0.3); color: #fff; border-right: 3px solid var(--primary); }
+.sidebar-nav a.active { background: rgba(255,255,255,0.15); color: #fff; border-right: 3px solid var(--role-color); }
 .sidebar-nav a .icon { width: 18px; text-align: center; font-size: 15px; }
 .sidebar-nav a .badge {
   margin-left: auto;
@@ -137,7 +183,7 @@ a:hover { text-decoration: underline; }
   transition: all 0.15s;
 }
 .lang-switcher button:not(:last-child) { border-right: 1px solid var(--border); }
-.lang-switcher button.active { background: var(--primary); color: #fff; }
+.lang-switcher button.active { background: var(--role-color); color: #fff; }
 
 .notification-btn {
   position: relative;
@@ -154,8 +200,8 @@ a:hover { text-decoration: underline; }
 }
 .user-avatar {
   width: 32px; height: 32px;
-  background: var(--primary-light);
-  color: var(--primary);
+  background: var(--role-accent);
+  color: var(--role-accent-text);
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-weight: 600; font-size: 13px;
