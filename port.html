@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>木材取引管理システム - 港画面</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">木</div>
+      <h1>木材取引管理</h1>
+    </div>
+    <div class="sidebar-role">
+      <strong>港 太郎</strong>
+      横浜港倉庫
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">メイン</div>
+      <a class="active" onclick="showPage('dashboard')">
+        <span class="icon">📊</span><span>ダッシュボード</span>
+      </a>
+      <a onclick="showPage('documents')">
+        <span class="icon">📄</span><span>書類確認</span>
+        <span class="badge">2</span>
+      </a>
+      <a onclick="showPage('arrivals')">
+        <span class="icon">🚢</span><span>入荷管理</span>
+      </a>
+      <a onclick="showPage('handover')">
+        <span class="icon">🤝</span><span>引渡管理</span>
+      </a>
+
+      <div class="nav-section">リンク</div>
+      <a href="index.html">
+        <span class="icon">🏢</span><span>自社画面へ →</span>
+      </a>
+      <a href="factory.html">
+        <span class="icon">🏭</span><span>工場画面へ →</span>
+      </a>
+      <a href="customer.html">
+        <span class="icon">👤</span><span>顧客画面へ →</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="header-left">
+        <h2 id="page-title">ダッシュボード</h2>
+      </div>
+      <div class="header-right">
+        <div class="lang-switcher">
+          <button class="active">JP</button>
+          <button>EN</button>
+          <button>CN</button>
+        </div>
+        <button class="notification-btn">🔔<span class="dot"></span></button>
+        <div class="user-avatar">港</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- Dashboard -->
+      <div class="page active" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">未確認の書類</div>
+            <div class="stat-value">2</div>
+            <div class="stat-change" style="color:var(--warning)">要確認</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">入荷予定</div>
+            <div class="stat-value">3</div>
+            <div class="stat-change">今週: 1件</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">倉庫保管中</div>
+            <div class="stat-value">4</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">引渡待ち</div>
+            <div class="stat-value">2</div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="card">
+            <div class="card-header"><h3>今週の入荷予定</h3></div>
+            <div class="card-body" style="padding:0">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>案件ID</th>
+                      <th>商品名</th>
+                      <th>到着予定日</th>
+                      <th>書類</th>
+                      <th>ステータス</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>#C-2024-003</td>
+                      <td>合板 200枚</td>
+                      <td>2024/01/20</td>
+                      <td><span class="badge badge-success">受領済み</span></td>
+                      <td><span class="badge badge-info">輸送中</span></td>
+                    </tr>
+                    <tr>
+                      <td>#C-2024-007</td>
+                      <td>ラワン合板 100枚</td>
+                      <td>2024/01/22</td>
+                      <td><span class="badge badge-warning">未受領</span></td>
+                      <td><span class="badge badge-info">輸送中</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3>通知</h3></div>
+            <div class="card-body">
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--primary)"></div>
+                  <div class="activity-content">
+                    <div class="activity-text">パッキングリストが届きました</div>
+                    <div class="activity-time">#C-2024-003 - 本日 09:30</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--success)"></div>
+                  <div class="activity-content">
+                    <div class="activity-text">#C-2023-042 引渡完了</div>
+                    <div class="activity-time">昨日 15:00</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-dot" style="background:var(--info)"></div>
+                  <div class="activity-content">
+                    <div class="activity-text">#C-2024-008 入荷完了</div>
+                    <div class="activity-time">昨日 10:00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="page" id="page-documents">
+        <div class="tabs">
+          <button class="tab-btn active">未確認 (2)</button>
+          <button class="tab-btn">確認済み (12)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>送信元</th>
+                    <th>書類種別</th>
+                    <th>受信日</th>
+                    <th>到着予定日</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2024-003</td>
+                    <td>合板 200枚</td>
+                    <td>木材商事（田中）</td>
+                    <td>パッキングリスト</td>
+                    <td>2024/01/15</td>
+                    <td>2024/01/20</td>
+                    <td>
+                      <button class="btn btn-sm btn-primary" onclick="document.getElementById('modal-doc').classList.add('active')">確認する</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-008</td>
+                    <td>杉板 120枚</td>
+                    <td>木材商事（山本）</td>
+                    <td>パッキングリスト</td>
+                    <td>2024/01/14</td>
+                    <td>2024/01/25</td>
+                    <td>
+                      <button class="btn btn-sm btn-primary">確認する</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arrivals -->
+      <div class="page" id="page-arrivals">
+        <div class="tabs">
+          <button class="tab-btn active">入荷予定 (3)</button>
+          <button class="tab-btn">入荷済み (8)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>到着予定日</th>
+                    <th>書類</th>
+                    <th>ステータス</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2024-003</td>
+                    <td>合板</td>
+                    <td>200枚</td>
+                    <td>2024/01/20</td>
+                    <td><span class="badge badge-success">受領済み</span></td>
+                    <td><span class="badge badge-info">輸送中</span></td>
+                    <td><button class="btn btn-sm btn-success">入荷確認</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-007</td>
+                    <td>ラワン合板</td>
+                    <td>100枚</td>
+                    <td>2024/01/22</td>
+                    <td><span class="badge badge-warning">未受領</span></td>
+                    <td><span class="badge badge-info">輸送中</span></td>
+                    <td><button class="btn btn-sm btn-secondary" disabled>書類待ち</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2024-008</td>
+                    <td>杉板</td>
+                    <td>120枚</td>
+                    <td>2024/01/25</td>
+                    <td><span class="badge badge-success">受領済み</span></td>
+                    <td><span class="badge badge-info">輸送中</span></td>
+                    <td><button class="btn btn-sm btn-success">入荷確認</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrival Confirmation -->
+        <div class="card" style="max-width:700px;margin-top:24px">
+          <div class="card-header">
+            <h3>入荷確認</h3>
+            <span class="badge badge-info">#C-2024-003</span>
+          </div>
+          <div class="card-body">
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:6px;padding:16px;margin-bottom:20px">
+              <div class="detail-row">
+                <div class="detail-label">商品</div>
+                <div class="detail-value">合板 200枚</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">到着予定日</div>
+                <div class="detail-value">2024年1月20日</div>
+              </div>
+              <div class="detail-row">
+                <div class="detail-label">パッキングリスト</div>
+                <div class="detail-value"><a>📄 packing_list_C2024003.pdf</a></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>入荷数量の確認</label>
+              <input type="text" class="form-control" value="200枚" placeholder="実際の入荷数量">
+            </div>
+            <div class="form-group">
+              <label>状態</label>
+              <select class="form-control">
+                <option>良好</option>
+                <option>一部損傷あり</option>
+                <option>破損あり</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>備考</label>
+              <textarea class="form-control" placeholder="検品メモ、特記事項など"></textarea>
+            </div>
+
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+              入荷確認ボタンを押すと、ステータスが「入荷済み」に変更されます。
+            </p>
+            <button class="btn btn-success btn-lg">入荷を確認する</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handover -->
+      <div class="page" id="page-handover">
+        <div class="tabs">
+          <button class="tab-btn active">引渡待ち (2)</button>
+          <button class="tab-btn">引渡済み (15)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-body" style="padding:0">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>案件ID</th>
+                    <th>商品名</th>
+                    <th>数量</th>
+                    <th>お客さん</th>
+                    <th>入荷日</th>
+                    <th>保管場所</th>
+                    <th>アクション</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#C-2023-042</td>
+                    <td>オーク材</td>
+                    <td>50枚</td>
+                    <td>田村住宅</td>
+                    <td>2024/01/10</td>
+                    <td>A棟 3F-12</td>
+                    <td><button class="btn btn-sm btn-success">引渡完了</button></td>
+                  </tr>
+                  <tr>
+                    <td>#C-2023-040</td>
+                    <td>カラマツ角材</td>
+                    <td>80本</td>
+                    <td>中村建設</td>
+                    <td>2024/01/08</td>
+                    <td>B棟 1F-05</td>
+                    <td><button class="btn btn-sm btn-success">引渡完了</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Handover Confirmation -->
+        <div class="card" style="max-width:700px;margin-top:24px">
+          <div class="card-header">
+            <h3>引渡確認</h3>
+            <span class="badge badge-primary">#C-2023-042</span>
+          </div>
+          <div class="card-body">
+            <div class="detail-row">
+              <div class="detail-label">商品</div>
+              <div class="detail-value">オーク材 50枚</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">お客さん</div>
+              <div class="detail-value">田村住宅</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">保管場所</div>
+              <div class="detail-value">A棟 3F-12</div>
+            </div>
+            <hr style="border:none;border-top:1px solid var(--border);margin:16px 0">
+            <div class="form-group">
+              <label>引渡日</label>
+              <input type="date" class="form-control" value="2024-01-16">
+            </div>
+            <div class="form-group">
+              <label>引渡方法</label>
+              <select class="form-control">
+                <option>お客さん引き取り</option>
+                <option>配送手配</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>備考</label>
+              <textarea class="form-control" placeholder="引渡時のメモ"></textarea>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px">
+              引渡完了ボタンを押すと、ステータスが「引渡済み」に変更されます。
+            </p>
+            <button class="btn btn-success btn-lg">引渡を完了する</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Document View -->
+<div class="modal-overlay" id="modal-doc">
+  <div class="modal" style="max-width:700px">
+    <div class="modal-header">
+      <h3>書類確認 - #C-2024-003</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-doc').classList.remove('active')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-row">
+        <div class="detail-label">書類種別</div>
+        <div class="detail-value">パッキングリスト</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">送信元</div>
+        <div class="detail-value">木材商事（田中 太郎）</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">送信日</div>
+        <div class="detail-value">2024年1月15日</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">添付ファイル</div>
+        <div class="detail-value"><a>📄 packing_list_C2024003.pdf (1.2MB)</a></div>
+      </div>
+      <div style="background:#f8f8f8;border:1px solid var(--border);border-radius:6px;padding:32px;text-align:center;margin-top:16px">
+        <div style="font-size:48px;margin-bottom:8px">📄</div>
+        <div style="font-size:13px;color:var(--text-secondary)">packing_list_C2024003.pdf</div>
+        <div style="font-size:11px;color:var(--text-light)">PDFプレビュー表示エリア</div>
+      </div>
+      <div class="form-group" style="margin-top:16px">
+        <label>確認メモ</label>
+        <textarea class="form-control" placeholder="確認時の備考"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('modal-doc').classList.remove('active')">閉じる</button>
+      <button class="btn btn-success" onclick="document.getElementById('modal-doc').classList.remove('active')">確認済みにする</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (event && event.target) event.target.closest('a')?.classList.add('active');
+  const titles = {
+    'dashboard': 'ダッシュボード',
+    'documents': '書類確認',
+    'arrivals': '入荷管理',
+    'handover': '引渡管理'
+  };
+  document.getElementById('page-title').textContent = titles[pageId] || pageId;
+}
+document.querySelectorAll('.lang-switcher button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.lang-switcher button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
